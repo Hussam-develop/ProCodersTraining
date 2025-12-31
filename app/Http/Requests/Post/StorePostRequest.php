@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Post;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,7 +23,7 @@ class StorePostRequest extends FormRequest
     {
         return [
             'title'       => 'required|string|max:255',
-            'content'     => 'required|string|min:10',
+            'content'     => 'required|string|min:5',
             'category_id' => 'required|exists:categories,id',
         ];
     }
@@ -31,9 +31,11 @@ class StorePostRequest extends FormRequest
     public function messages()
     {
         return [
-            'title.required'   => 'Post title is required',
-            'content.required' => 'Post content is required',
-            'category_id.exists' => 'Category not found',
+            'title.required'   => 'عنوان المنشور مطلوب',
+            'title.min'   => 'عنوان المنشور لايجب ان يزيد عن 255 حرف',
+            'content.min'   => 'محتوى المنشور لايجب ان يقل عن 5 احرف',
+            'content.required' => 'محتوى المنشور مطلوب',
+            'category_id.exists' => 'القسم غير موجود',
         ];
     }
 }

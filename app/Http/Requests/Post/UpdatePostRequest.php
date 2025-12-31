@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Post;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreCategoryRequest extends FormRequest
+class UpdatePostRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,15 +22,9 @@ class StoreCategoryRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string|max:255|unique:categories,name',
-        ];
-    }
-
-    public function messages()
-    {
-        return [
-            'name.required' => 'Category name is required',
-            'name.unique'   => 'This category already exists',
+            'title'       => 'sometimes|string|max:255',
+            'content'     => 'sometimes|string|min:10',
+            'category_id' => 'sometimes|exists:categories,id',
         ];
     }
 }

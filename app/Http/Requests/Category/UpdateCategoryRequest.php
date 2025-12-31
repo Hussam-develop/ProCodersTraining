@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Category;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdatePostRequest extends FormRequest
+class UpdateCategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,14 @@ class UpdatePostRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'       => 'required|string|max:255',
-            'content'     => 'required|string|min:10',
-            'category_id' => 'required|exists:categories,id',
+            'name' => 'sometimes|string|max:255|unique:categories,name,' . $this->category->id,
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'name.unique'   => 'القسم موجود مسبقا',
         ];
     }
 }
